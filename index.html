@@ -1,0 +1,258 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>To-Do</title>
+    <meta name="description" content="PWA To-Do multi-listes." />
+    <meta name="theme-color" content="#17171b" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="icons/icon-192.png" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="page-home" class="page">
+        <header class="topbar topbar-home">
+          <h1>To-Do</h1>
+          <span id="jsStatus" class="js-status" aria-live="polite"></span>
+        </header>
+
+        <section class="card hero">
+          <div>
+            <h2 id="helloTitle">Bonjour Anthony</h2>
+            <button
+              id="editNameBtn"
+              class="btn ghost small"
+              title="Modifier le prénom"
+              aria-label="Modifier le prénom"
+            >
+              ✏️
+            </button>
+          </div>
+          <p id="datetime" class="muted">--</p>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <h3>Mémo rapide</h3>
+            <button id="goCreateFromHome" class="btn ghost small">
+              Créer une nouvelle liste
+            </button>
+          </div>
+          <div class="row input-row">
+            <input
+              id="inboxInput"
+              type="text"
+              placeholder="Ajouter une tâche rapide..."
+              maxlength="120"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="sentences"
+            />
+            <div class="inbox-actions">
+              <button id="inboxDictate" class="btn ghost small">🎤</button>
+              <button id="inboxAdd" class="btn primary">Ajouter</button>
+            </div>
+          </div>
+          <div class="dictation">
+            <span id="inboxPulse" class="pulse" hidden></span>
+            <span id="inboxDictationStatus" class="dictation-status"></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Récap Mémo</h3>
+          <ul id="inboxList" class="list home-scroll" aria-label="Mémo"></ul>
+          <p id="inboxEmpty" class="empty">Aucun mémo pour le moment.</p>
+        </section>
+
+        <section class="card">
+          <h3>Mes listes</h3>
+          <div id="listsGrid" class="grid home-scroll"></div>
+          <p id="listsEmpty" class="empty">Aucune liste pour le moment.</p>
+        </section>
+      </section>
+
+      <section id="page-create" class="page">
+        <header class="topbar">
+          <button id="backFromCreate" class="btn ghost">← Retour</button>
+          <h1>Créer une liste</h1>
+        </header>
+
+        <section class="card">
+          <h3>Informations</h3>
+          <div class="row">
+            <button id="openTemplates" class="btn ghost">Choisir un modèle</button>
+          </div>
+          <div class="row input-row">
+            <input
+              id="newListTitle"
+              type="text"
+              placeholder="Titre de la liste (obligatoire)"
+              maxlength="60"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="sentences"
+            />
+            <button id="createList" class="btn primary">Créer</button>
+          </div>
+          <label class="toggle">
+            <input id="microToggle" type="checkbox" />
+            <span>Micro</span>
+          </label>
+          <div class="row">
+            <button id="cancelCreate" class="btn ghost">Annuler</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Ajouter 1 par 1</h3>
+          <div class="row input-row">
+            <input
+              id="createItemInput"
+              type="text"
+              placeholder="Ajouter un item..."
+              maxlength="120"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="sentences"
+            />
+            <button id="createItemAdd" class="btn ghost">Ajouter</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Rédiger une liste</h3>
+          <textarea
+            id="createBulkInput"
+            rows="7"
+            placeholder="# Courses&#10;- acheter du pain&#10;1) prendre du café&#10;[x] payer EDF&#10;## Maison&#10;* ranger le garage"
+          ></textarea>
+          <div class="dictation">
+            <button id="createDictate" class="btn ghost">🎤 Dicter</button>
+            <button id="createStop" class="btn ghost" hidden>Stop</button>
+            <span id="createPulse" class="pulse" hidden></span>
+            <span id="createDictationStatus" class="dictation-status"></span>
+          </div>
+          <div class="row">
+            <button id="createImport" class="btn primary">Importer</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Aperçu</h3>
+          <ul id="createPreview" class="list" aria-label="Aperçu"></ul>
+          <p id="createPreviewEmpty" class="empty">Aucun item.</p>
+        </section>
+      </section>
+
+      <div id="templateModal" class="modal" hidden>
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+          <div class="section-title">
+            <h3>Modèles</h3>
+            <button id="closeTemplates" class="btn ghost small">Fermer</button>
+          </div>
+          <div id="templateList" class="list-actions"></div>
+        </div>
+      </div>
+
+      <section id="page-list" class="page">
+        <header class="topbar">
+          <button id="backBtn" class="btn ghost">← Retour Accueil</button>
+          <h1 id="listTitle">Liste</h1>
+        </header>
+
+        <section class="card">
+          <div class="list-actions">
+            <button id="renameList" class="btn ghost">Renommer la liste</button>
+            <button id="deleteList" class="btn ghost danger">Supprimer la liste</button>
+            <button id="uncheckAll" class="btn ghost">Tout décocher</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Capture rapide</h3>
+          <div class="row input-row">
+            <input
+              id="taskInput"
+              type="text"
+              placeholder="Ajouter une tâche..."
+              maxlength="120"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="sentences"
+            />
+            <button id="addBtn" class="btn primary">Ajouter</button>
+          </div>
+        </section>
+
+        <section class="card" id="composeBlock">
+          <h3>Rédiger une liste</h3>
+          <textarea
+            id="bulkInput"
+            rows="7"
+            placeholder="# Courses&#10;- acheter du pain&#10;1) prendre du café&#10;[x] payer EDF&#10;## Maison&#10;* ranger le garage"
+          ></textarea>
+          <div class="dictation">
+            <button id="listDictate" class="btn ghost">🎤 Dicter</button>
+            <button id="listStop" class="btn ghost" hidden>Stop</button>
+            <span id="listPulse" class="pulse" hidden></span>
+            <span id="listDictationStatus" class="dictation-status"></span>
+          </div>
+          <div class="row">
+            <label class="toggle">
+              <input id="replaceToggle" type="checkbox" />
+              <span>Remplacer</span>
+            </label>
+            <button id="importBtn" class="btn primary">Importer</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="filters">
+            <button class="btn ghost filter active" data-filter="all">
+              Toutes
+            </button>
+            <button class="btn ghost filter" data-filter="active">
+              À faire
+            </button>
+            <button class="btn ghost filter" data-filter="done">
+              Fait
+            </button>
+            <button id="clearDone" class="btn ghost danger">
+              Vider “fait”
+            </button>
+          </div>
+
+          <ul id="taskList" class="list" aria-label="Liste des tâches"></ul>
+          <p id="taskEmpty" class="empty">Aucune tâche.</p>
+        </section>
+
+        <footer class="footer">
+          <span id="count">0 tâche(s), 0 faite(s)</span>
+          <span id="swStatus" class="sw-status" aria-live="polite"></span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
